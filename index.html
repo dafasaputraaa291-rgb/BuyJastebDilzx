@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALWAYS DILZX · Pilih Nominal + QRIS</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0c0b12;
+            background-image: radial-gradient(circle at 30% 40%, rgba(100, 80, 220, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 70% 80%, rgba(220, 60, 180, 0.12) 0%, transparent 45%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #f0f0ff;
+        }
+
+        .glass-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(18, 18, 28, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 36px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(120, 100, 255, 0.2) inset, 0 0 30px rgba(130, 90, 255, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(170, 130, 255, 0.3) inset, 0 0 40px #8a6cff60;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(145deg, #ffffff, #d2ccff, #b3a6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 8px #a07eff80;
+            border-bottom: 2px dashed rgba(200, 180, 255, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Label "Nominal UHNCEK" non-interaktif (hanya teks) */
+        .section-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #b3a6ff;
+            margin: 1.5rem 0 1rem 0;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem;
+            border-radius: 40px;
+            border: 2px solid rgba(170, 130, 255, 0.4);
+            backdrop-filter: blur(4px);
+            /* cursor default, tidak ada efek hover interaktif */
+            cursor: default;
+        }
+
+        /* Daftar nominal */
+        .price-list {
+            list-style: none;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .price-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.25rem;
+            font-weight: 500;
+            transition: background 0.2s, padding-left 0.2s, border-color 0.2s;
+            border-radius: 16px;
+            cursor: pointer;
+            outline: none;
+            background: rgba(255, 255, 255, 0.02);
+            margin-bottom: 4px;
+        }
+
+        .price-list li:hover {
+            background: rgba(255, 255, 255, 0.07);
+            padding-left: 1.5rem;
+            border-bottom-color: rgba(170, 130, 255, 0.5);
+            box-shadow: 0 0 0 2px rgba(180, 140, 255, 0.2);
+        }
+
+        .price-list li:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .price-list li:focus-visible {
+            outline: 2px solid #a07eff;
+            outline-offset: 2px;
+        }
+
+        .price-list .left {
+            color: #f0ecff;
+            font-weight: 600;
+            text-shadow: 0 0 5px #b59eff;
+        }
+
+        .price-list .right {
+            color: #d4cdff;
+            background: rgba(20, 15, 40, 0.7);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Tombol QRIS (gaya sekunder) */
+        .qris-btn {
+            display: block;
+            width: 100%;
+            margin: 1.5rem 0 1rem 0;
+            padding: 0.9rem;
+            background: rgba(170, 130, 255, 0.2);
+            border: 2px solid #a07eff;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .qris-btn:hover {
+            background: rgba(170, 130, 255, 0.4);
+            border-color: #d0b0ff;
+            box-shadow: 0 0 15px #a07eff;
+        }
+
+        .qris-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Area QRIS (awalnya tersembunyi) */
+        .qris-container {
+            margin: 2rem 0 1.5rem 0;
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 1.2rem;
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #a07eff;
+        }
+
+        .qris-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            margin: 0 auto 0.8rem auto;
+        }
+
+        .qris-info {
+            color: #1e1a36;
+            font-size: 0.9rem;
+            background: #f0eaff;
+            padding: 0.6rem;
+            border-radius: 20px;
+            font-weight: 500;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .qris-info strong {
+            color: #4a2f9e;
+        }
+
+        /* Indikator nominal dipilih */
+        .selected-hint {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b3a6ff;
+            margin: 0.5rem 0 -0.5rem 0;
+            background: rgba(255,255,255,0.02);
+            padding: 0.3rem;
+            border-radius: 20px;
+        }
+
+        /* Tombol ORDER */
+        .order-btn {
+            display: block;
+            width: 100%;
+            margin-top: 1.8rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4a2f9e, #8a4fff);
+            border: none;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 0 #2f1b68, 0 10px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: all 0.08s linear;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .order-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #2f1b68, 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(135deg, #5d3bc0, #9d66ff);
+        }
+
+        .footer-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5f5590;
+            margin-top: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <!-- Judul JASTEB DILZX -->
+        <div class="main-title">— JASTEB VIP DILZX —</div>
+
+        <!-- Label "Nominal UHNCEK" sekarang non-interaktif (hanya teks) -->
+        <div class="section-label">📱 LIST JASTEB VIP</div>
+
+        <!-- Daftar nominal (berdasarkan foto) -->
+        <ul class="price-list" id="nominal-list">
+            <li tabindex="0" data-nominal="1K"><span class="left">1K</span> <span class="right">50 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="2K"><span class="left">2K</span> <span class="right">80 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="3K"><span class="left">3K</span> <span class="right">100 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="4K"><span class="left">4K</span> <span class="right">115 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="5K"><span class="left">5K</span> <span class="right">130 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="7K"><span class="left">7K</span> <span class="right">165 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="8K"><span class="left">8K</span> <span class="right">180 RESS🚀</span></li>
+            <li tabindex="0" data-nominal="10K"><span class="left">10K</span> <span class="right">215 RESS🚀</span></li>
+        </ul>
+
+        <!-- Tombol QRIS baru -->
+        <button id="qris-button" class="qris-btn">📲 QRIS</button>
+
+        <!-- Area QRIS (akan diisi lewat JS) -->
+        <div id="qrisContainer" class="qris-container"></div>
+
+        <!-- Indikator nominal yang dipilih -->
+        <div id="selectedHint" class="selected-hint"></div>
+
+        <!-- Tombol ORDER -->
+        <button id="order-button" class="order-btn">ORDER</button>
+
+        <div class="footer-hint">⋆｡°✩ always dilzx ✩°｡⋆</div>
+    </div>
+
+    <script>
+        (function() {
+            // Nomor WhatsApp tujuan
+            const phoneNumber = '6289528798448';
+
+            // Link QRIS dari Anda
+            const qrisImageUrl = 'https://files.catbox.moe/3po6ss.jpeg';
+
+            // Variabel untuk menyimpan nominal terakhir yang dipilih
+            let selectedNominal = null;
+
+            // Elemen-elemen DOM
+            const qrisContainer = document.getElementById('qrisContainer');
+            const qrisButton = document.getElementById('qris-button');
+            const orderBtn = document.getElementById('order-button');
+            const selectedHint = document.getElementById('selectedHint');
+
+            // Fungsi untuk menampilkan QRIS (jika belum pernah dimuat)
+            function showQRIS(scrollTarget = 'qris') {
+                if (qrisContainer.innerHTML === '') {
+                    // Susun tampilan QRIS sesuai informasi dari file
+                    qrisContainer.innerHTML = `
+                        <img src="${qrisImageUrl}" alt="QRIS Pembayaran TOKO SCR DILZX" loading="lazy">
+                        <div class="qris-info">
+                            <strong>TOKO SCR DILZX</strong><br>
+                            NMID : ID1026485202331<br>
+                            SATU QRIS UNTUK SEMUA<br>
+                            <span style="font-size:0.8rem; opacity:0.7;">Cek aplikasi penyelenggara di: www.aspi-qris.id</span>
+                        </div>
+                    `;
+                }
+                // Tampilkan container QRIS
+                qrisContainer.style.display = 'block';
+
+                // Scroll ke target yang diminta
+                setTimeout(() => {
+                    if (scrollTarget === 'order') {
+                        orderBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        qrisContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }, 150);
+            }
+
+            // Fungsi untuk memperbarui hint nominal yang dipilih
+            function updateSelectedHint() {
+                if (selectedNominal) {
+                    selectedHint.textContent = `✅ Nominal dipilih: ${selectedNominal}`;
+                } else {
+                    selectedHint.textContent = '';
+                }
+            }
+
+            // ========== EVENT UNTUK ITEM NOMINAL ==========
+            const listItems = document.querySelectorAll('#nominal-list li');
+            listItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Ambil nominal dari atribut data
+                    const nominal = this.getAttribute('data-nominal');
+                    
+                    // Simpan nominal yang dipilih
+                    selectedNominal = nominal;
+                    updateSelectedHint();
+
+                    // Tampilkan QRIS dan scroll ke tombol ORDER
+                    showQRIS('order');
+                });
+
+                // Dukungan keyboard (Enter/Space)
+                item.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        const nominal = this.getAttribute('data-nominal');
+                        selectedNominal = nominal;
+                        updateSelectedHint();
+                        showQRIS('order');
+                    }
+                });
+            });
+
+            // ========== EVENT UNTUK TOMBOL QRIS ==========
+            qrisButton.addEventListener('click', function() {
+                // Tampilkan QRIS dan scroll ke QRIS (agar user bisa scan)
+                showQRIS('qris');
+            });
+
+            // ========== EVENT UNTUK TOMBOL ORDER ==========
+            orderBtn.addEventListener('click', function() {
+                let message = '';
+                if (selectedNominal) {
+                    // Jika sudah ada nominal dipilih, gunakan nominal itu
+                    message = `ASSALAMU'ALAIKUM BANG
+SAYA SUDAH ORDER JASTEB VIP
+NOMINAL: ${selectedNominal}
+EMAIL: [HALO BUYER TOLONG ISI BAGIAN INI YA BIAR BISA DI PROSES🥰]`;
+                } else {
+                    // Jika belum pilih nominal, kirim pesan umum
+                    message = `ASSALAMU'ALAIKUM BANG
+SAYA INGIN ORDER JASTEB VIP
+NOMINAL: (SEBUTKAN NOMINAL PILIHAN ANDA)
+EMAIL: (ISI EMAIL ANDA UNTUK PROSES)`;
+                }
+
+                // Buka WhatsApp
+                const encodedMessage = encodeURIComponent(message);
+                const waURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+                window.open(waURL, '_blank');
+            });
+
+            // Inisialisasi: sembunyikan hint (karena belum ada nominal)
+            updateSelectedHint();
+        })();
+    </script>
+</body>
+</html>
